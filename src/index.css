@@ -1,0 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-color: #0c0a09;
+  --text-color: #f5f5f4;
+  --accent-color: #4A2E1B; /* Darker Roasted Coffee Brown */
+  --secondary-color: #44403c;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+canvas {
+  touch-action: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* Layout Classes */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10vh 0;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
+}
+
+.story-section {
+  min-height: 500vh; /* Increased scroll distance for smoother scrubbing */
+  width: 100%;
+  position: relative;
+  background: transparent;
+}
+
+.story-content {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 10vw;
+  pointer-events: none;
+  background: transparent;
+}
+
+.story-content > div {
+  pointer-events: all;
+  max-width: 600px;
+  background: transparent;
+}
+
+
+/* Typography Utilities */
+.text-accent { color: var(--accent-color); }
+.text-serif { font-family: var(--font-serif); }
+.italic { font-style: italic; }
+
+.section-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  margin-bottom: 2rem;
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+  color: var(--accent-color);
+}
+
+/* Lenis Smooth Scroll Fix */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Premium Products Showcase Custom Variables and Styles */
+:root {
+  --color-gold: #c5a880;
+  --color-gold-glow: rgba(197, 168, 128, 0.45);
+  --color-plum: #4c1d95;
+  --color-plum-light: #a78bfa;
+  --color-amber: #d97706;
+  --color-amber-light: #f59e0b;
+}
+
+/* Core layouts for the pinned products experience */
+.products-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #050404;
+}
+
+.showcase-pin-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.showcase-bg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transition: background 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Spotlight Beams */
+.spotlight {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: 40vw;
+  height: 140vh;
+  background: radial-gradient(ellipse at top, var(--color-gold-glow) 0%, rgba(0,0,0,0) 70%);
+  transform-origin: top center;
+  transform: translateX(-50%) rotate(0deg);
+  opacity: 0.85;
+  pointer-events: none;
+  filter: blur(40px);
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.spotlight-purple {
+  position: absolute;
+  top: -30%;
+  left: 20%;
+  width: 50vw;
+  height: 150vh;
+  background: radial-gradient(ellipse at top, rgba(139, 92, 246, 0.25) 0%, rgba(0,0,0,0) 70%);
+  transform-origin: top left;
+  transform: rotate(-15deg);
+  opacity: 0.75;
+  pointer-events: none;
+  filter: blur(50px);
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.spotlight-amber {
+  position: absolute;
+  top: -20%;
+  right: 10%;
+  width: 45vw;
+  height: 130vh;
+  background: radial-gradient(ellipse at top, rgba(217, 119, 6, 0.22) 0%, rgba(0,0,0,0) 70%);
+  transform-origin: top right;
+  transform: rotate(20deg);
+  opacity: 0.8;
+  pointer-events: none;
+  filter: blur(45px);
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+/* Ethiopian-inspired geometric pattern */
+.ethiopian-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0),
+                    linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.15) 50%, transparent 51%),
+                    linear-gradient(-45deg, transparent 49%, rgba(255, 255, 255, 0.15) 50%, transparent 51%);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px, 30px 30px;
+  z-index: 2;
+}
+
+/* Products Floating and Cinematic Transforms */
+.product-showcase-image-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 560px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+
+.product-showcase-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.8)) brightness(1.05) contrast(1.02);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Spotlight reflections on product packages */
+.product-reflection-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 50%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 6;
+}
+
+/* Floating Animations */
+@keyframes luxuryFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.float-animation {
+  animation: luxuryFloat 6s ease-in-out infinite;
+}
+
+/* Story Typography Grid Overlay */
+.story-text-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.story-text-card {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 420px;
+  pointer-events: auto;
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  z-index: 12;
+}
+
+.story-text-card.align-left {
+  left: 10%;
+}
+
+.story-text-card.align-right {
+  right: 10%;
+}
+
+/* Typography styles */
+.showcase-product-brand {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.showcase-product-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.1;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  color: white;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.showcase-product-desc {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(245, 245, 244, 0.85);
+  margin-bottom: 2rem;
+}
+
+.showcase-specs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+}
+
+.showcase-spec-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.05em;
+}
+
+.showcase-spec-label {
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.showcase-spec-value {
+  font-weight: 500;
+  color: var(--color-gold);
+}
+
+.showcase-cta-button {
+  background: var(--color-gold);
+  color: #0c0a09;
+  border: none;
+  padding: 1.1rem 2.5rem;
+  border-radius: 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.showcase-cta-button:hover {
+  background: white;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(197, 168, 128, 0.3);
+}
+
+/* Premium progress indicator dots */
+.showcase-nav-dots {
+  position: absolute;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 100;
+}
+
+.showcase-nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.showcase-nav-dot.active {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  transform: scale(1.4);
+  box-shadow: 0 0 12px var(--color-gold);
+}
+
+.showcase-nav-dot-label {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: white;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.showcase-nav-dot:hover .showcase-nav-dot-label {
+  opacity: 0.8;
+  transform: translateY(-50%) translateX(-5px);
+}
+
